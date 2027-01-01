@@ -313,8 +313,16 @@ function renderNote(id) {
           t.classList.toggle('active', active);
           t.setAttribute('aria-selected', String(active));
         });
-        if (pdfSection) pdfSection.classList.toggle('is-hidden', mode === 'notes');
-        if (typedNotes) typedNotes.classList.toggle('is-hidden', mode === 'pdf');
+        if (pdfSection) {
+          const hidePdf = mode === 'notes';
+          pdfSection.classList.toggle('is-hidden', hidePdf);
+          pdfSection.style.display = hidePdf ? 'none' : '';
+        }
+        if (typedNotes) {
+          const hideNotes = mode === 'pdf';
+          typedNotes.classList.toggle('is-hidden', hideNotes);
+          typedNotes.style.display = hideNotes ? 'none' : '';
+        }
       });
     });
   }
@@ -325,6 +333,7 @@ function printNote(id) {
   if (typeof NOTES === 'undefined') return;
   const n = NOTES.find(x => x.id === id);
   if (!n) return;
+  if (n.pdfUrl) { window.open(n.pdfUrl, '_blank', 'noopener'); return; }
   const win = window.open('', '_blank');
   if (!win) { showToast('Popup blocked.', 'error'); return; }
   win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(n.title)}</title><style>body{font-family:Arial;padding:20px;line-height:1.6;}h1{color:#6D28D9;}h3{color:#6D28D9;border-bottom:2px solid #EDE9FE;padding-bottom:4px;}table{width:100%;border-collapse:collapse;margin:12px 0;}th{background:#1E3A8A;color:#fff;padding:8px 12px;text-align:left;}td{padding:8px 12px;border-bottom:1px solid #E5E7EB;}tr:nth-child(even) td{background:#F9FAFB;}.keybox{background:#FEF3C7;border-left:6px solid #F59E0B;padding:14px 18px;border-radius:10px;margin:12px 0;}</style></head><body><h1>📘 ${esc(n.title)}</h1><h2 style="color:#6D28D9;">${esc(n.subject || 'Notes')} · Chapter ${n.chapterNo || '-'}</h2>${n.body || ''}</body></html>`);
