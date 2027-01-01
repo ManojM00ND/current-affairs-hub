@@ -282,70 +282,201 @@ function paintArticles() {
 
 /* ============ STUDY NOTES ============ */
 const NOTE_SUBJECTS = [
-  { slug: 'polity',           name: 'Polity',           icon: '🏛️', color: 'linear-gradient(135deg,#4f46e5,#7c3aed)', desc: 'Constitution, Preamble, Rights, Parliament, Judiciary & Amendments.' },
-  { slug: 'ancient-history',  name: 'Ancient History',  icon: '🪨', color: 'linear-gradient(135deg,#b45309,#f59e0b)', desc: 'Pre-Historic India, Indus Valley, Vedic Age, Mauryan & Gupta Empires.' },
-  { slug: 'medieval-history', name: 'Medieval History', icon: '🕌', color: 'linear-gradient(135deg,#9f1239,#e11d48)', desc: 'Delhi Sultanate, Mughal Empire, Bhakti-Sufi & Regional Kingdoms.' },
-  { slug: 'modern-history',   name: 'Modern History',   icon: '🇮🇳', color: 'linear-gradient(135deg,#047857,#10b981)', desc: 'British Rule, 1857 Revolt, Freedom Struggle & Constitutional Evolution.' },
-  { slug: 'science',          name: 'Science',          icon: '🔬', color: 'linear-gradient(135deg,#0369a1,#0ea5e9)', desc: 'Biology, Physics, Chemistry & Space / S&T exam notes.' },
-  { slug: 'geography',        name: 'Geography',        icon: '🌍', color: 'linear-gradient(135deg,#0f766e,#14b8a6)', desc: 'Indian Physical, Rivers, Climate, Soils, Agriculture & World Maps.' },
-  { slug: 'economics',        name: 'Economics',        icon: '💰', color: 'linear-gradient(135deg,#6d28d9,#ec4899)', desc: 'GDP, Inflation, RBI, Fiscal Policy, Budget & Indian Economy.' },
-  { slug: 'current-affairs',  name: 'Current Affairs',  icon: '📰', color: 'linear-gradient(135deg,#c2410c,#f97316)', desc: 'Exam-ready monthly digests, schemes, awards & national updates.' },
+  {
+    slug: 'polity', name: 'Polity', icon: '🏛️',
+    color: 'linear-gradient(135deg,#4f46e5,#7c3aed)',
+    desc: 'Rajasthan, Indian & World Polity — Constitution, governance & politics.',
+    sections: [
+      { slug: 'rajasthan', name: 'Rajasthan Polity', icon: '🏜️', color: 'linear-gradient(135deg,#b45309,#f59e0b)', desc: 'State Legislature, Governor, CM, Panchayati Raj & RPSC Polity.', match: n => n.subject === 'Rajasthan Polity' || (n.subject === 'Polity' && n.region === 'Rajasthan') },
+      { slug: 'indian',    name: 'Indian Polity',    icon: '🇮🇳', color: 'linear-gradient(135deg,#4f46e5,#7c3aed)', desc: 'Constitution, Preamble, Rights, Parliament, Judiciary & Amendments.', match: n => n.subject === 'Indian Polity' || (n.subject === 'Polity' && (!n.region || n.region === 'India')) },
+      { slug: 'world',     name: 'World Polity',     icon: '🌐', color: 'linear-gradient(135deg,#0369a1,#0ea5e9)', desc: 'Comparative constitutions, UN, international bodies & global politics.', match: n => n.subject === 'World Polity' || (n.subject === 'Polity' && n.region === 'World') },
+    ]
+  },
+  {
+    slug: 'history', name: 'History', icon: '📜',
+    color: 'linear-gradient(135deg,#9f1239,#e11d48)',
+    desc: 'Rajasthan, Indian (Ancient, Medieval & Modern) & World History.',
+    sections: [
+      { slug: 'rajasthan', name: 'Rajasthan History', icon: '🏰', color: 'linear-gradient(135deg,#b45309,#f59e0b)', desc: 'Rajput dynasties, Mewar, Marwar, forts, art, culture & integration.', match: n => n.subject === 'Rajasthan History' || (n.subject === 'History' && n.region === 'Rajasthan') },
+      {
+        slug: 'indian', name: 'Indian History', icon: '🇮🇳',
+        color: 'linear-gradient(135deg,#9f1239,#e11d48)',
+        desc: 'Ancient, Medieval & Modern Indian History exam chapters.',
+        match: n => ['Ancient History', 'Medieval History', 'Modern History', 'Indian History'].includes(n.subject) || (n.subject === 'History' && (!n.region || n.region === 'India')),
+        subGroups: [
+          { name: 'Ancient History',  icon: '🪨', match: n => n.subject === 'Ancient History' },
+          { name: 'Medieval History', icon: '🕌', match: n => n.subject === 'Medieval History' },
+          { name: 'Modern History',   icon: '🇮🇳', match: n => n.subject === 'Modern History' },
+        ]
+      },
+      { slug: 'world', name: 'World History', icon: '🌐', color: 'linear-gradient(135deg,#1d4ed8,#3b82f6)', desc: 'Revolutions, World Wars, Renaissance, Cold War & global events.', match: n => n.subject === 'World History' || (n.subject === 'History' && n.region === 'World') },
+    ]
+  },
+  {
+    slug: 'geography', name: 'Geography', icon: '🌍',
+    color: 'linear-gradient(135deg,#0f766e,#14b8a6)',
+    desc: 'Rajasthan, Indian & World Geography — physical, rivers, climate & maps.',
+    sections: [
+      { slug: 'rajasthan', name: 'Rajasthan Geography', icon: '🏜️', color: 'linear-gradient(135deg,#b45309,#f59e0b)', desc: 'Aravalli, Thar desert, rivers, lakes, wildlife, soils & minerals.', match: n => n.subject === 'Rajasthan Geography' || (n.subject === 'Geography' && n.region === 'Rajasthan') },
+      { slug: 'indian',    name: 'Indian Geography',    icon: '🇮🇳', color: 'linear-gradient(135deg,#0f766e,#14b8a6)', desc: 'Physiography, drainage, monsoon, soils, agriculture & resources.', match: n => n.subject === 'Indian Geography' || (n.subject === 'Geography' && (!n.region || n.region === 'India')) },
+      { slug: 'world',     name: 'World Geography',     icon: '🌐', color: 'linear-gradient(135deg,#0369a1,#0ea5e9)', desc: 'Continents, oceans, straits, mountains, winds & climatic regions.', match: n => n.subject === 'World Geography' || (n.subject === 'Geography' && n.region === 'World') },
+    ]
+  },
+  {
+    slug: 'current-affairs', name: 'Current Affairs', icon: '📰',
+    color: 'linear-gradient(135deg,#c2410c,#f97316)',
+    desc: 'Rajasthan, Indian & World Current Affairs — schemes, awards & digests.',
+    sections: [
+      { slug: 'rajasthan', name: 'Rajasthan Current Affairs', icon: '🏜️', color: 'linear-gradient(135deg,#b45309,#f59e0b)', desc: 'State budget, schemes, appointments, awards & Rajasthan news.', match: n => n.subject === 'Rajasthan Current Affairs' || (n.subject === 'Current Affairs' && n.region === 'Rajasthan') },
+      { slug: 'indian',    name: 'Indian Current Affairs',    icon: '🇮🇳', color: 'linear-gradient(135deg,#c2410c,#f97316)', desc: 'National digests, policies, Parliament, schemes & sports.', match: n => n.subject === 'Indian Current Affairs' || (n.subject === 'Current Affairs' && (!n.region || n.region === 'India')) },
+      { slug: 'world',     name: 'World Current Affairs',     icon: '🌐', color: 'linear-gradient(135deg,#0369a1,#0ea5e9)', desc: 'Summits, treaties, geopolitics, international awards & indices.', match: n => n.subject === 'World Current Affairs' || (n.subject === 'Current Affairs' && n.region === 'World') },
+    ]
+  },
+  {
+    slug: 'science', name: 'Science', icon: '🔬',
+    color: 'linear-gradient(135deg,#0369a1,#0ea5e9)',
+    desc: 'Biology, Physics, Chemistry & Space / S&T exam notes.',
+    match: n => n.subject === 'Science'
+  },
+  {
+    slug: 'economics', name: 'Economics', icon: '💰',
+    color: 'linear-gradient(135deg,#6d28d9,#ec4899)',
+    desc: 'GDP, Inflation, RBI, Fiscal Policy, Budget & Indian Economy.',
+    match: n => n.subject === 'Economics'
+  },
 ];
 
-function renderNotes(subjectSlug) {
+function getNotesForSubject(subj) {
+  if (subj.sections) return NOTES.filter(n => subj.sections.some(sec => sec.match(n)));
+  return NOTES.filter(subj.match);
+}
+
+function renderNotes(subjectSlug, sectionSlug) {
   if (typeof NOTES === 'undefined' || !NOTES.length) {
     app.innerHTML = `<div class="empty"><div class="big">📭</div><p>No notes loaded.</p></div>`;
     return;
   }
-  const available = NOTE_SUBJECTS.map(s => {
-    const list = NOTES.filter(n => n.subject === s.name).sort((a, b) => (a.chapterNo || 0) - (b.chapterNo || 0));
-    return Object.assign({}, s, { list });
-  }).filter(s => s.list.length > 0);
 
-  // If a subject is selected, show chapters inside that subject
-  if (subjectSlug) {
-    const sel = available.find(s => s.slug === subjectSlug || s.name.toLowerCase() === subjectSlug.toLowerCase());
-    if (!sel) {
-      app.innerHTML = `<button class="back-btn" onclick="go('#/notes')">← All Subjects</button><div class="empty"><div class="big">📭</div><p>Subject not found.</p></div>`;
-      return;
-    }
+  // Level 1: Subject Cards
+  if (!subjectSlug) {
     app.innerHTML = `
-      <button class="back-btn" onclick="go('#/notes')">← All Subjects</button>
       <div class="sec-head">
-        <div class="icon" style="background:${sel.color};">${sel.icon}</div>
-        <h2>${esc(sel.name)}</h2>
+        <div class="icon">📖</div>
+        <h2>Study Notes — Subjects</h2>
         <div class="line"></div>
-        <span class="subj-count-pill">${sel.list.length} chapter${sel.list.length !== 1 ? 's' : ''}</span>
+        <span class="subj-count-pill">${NOTE_SUBJECTS.length} subjects · ${NOTES.length} chapters</span>
       </div>
-      <p style="color:var(--text-soft); margin-bottom:18px; font-size:14.5px;">${esc(sel.desc)}</p>
-      <div class="grid">${sel.list.map(noteCard).join('')}</div>
+      <p style="color:var(--text-soft); margin-bottom:20px; font-size:14.5px;">Choose a subject to open its sections and chapters.</p>
+      <div class="subject-grid">
+        ${NOTE_SUBJECTS.map(s => {
+          const list = getNotesForSubject(s);
+          const previewLines = s.sections
+            ? s.sections.map(sec => `<span>${sec.icon} ${esc(sec.name)} (${NOTES.filter(sec.match).length})</span>`).join('')
+            : s.list ? '' : list.slice(0, 2).map(ch => `<span>• ${esc(ch.title)}</span>`).join('') + (list.length > 2 ? `<span class="more">+${list.length - 2} more chapters</span>` : '');
+          return `
+            <article class="subject-card fade" onclick="go('#/notes/${s.slug}')">
+              <div class="subject-card-top">
+                <div class="subject-icon" style="background:${s.color};">${s.icon}</div>
+                <span class="subj-count-pill">${list.length} Ch.</span>
+              </div>
+              <h3>${esc(s.name)}</h3>
+              <p>${esc(s.desc)}</p>
+              <div class="subject-preview">${previewLines}</div>
+              <div class="subject-cta">${s.sections ? 'Open Sections →' : 'Open Chapters →'}</div>
+            </article>
+          `;
+        }).join('')}
+      </div>
     `;
     return;
   }
 
-  // Otherwise show clean Subject Name cards
+  const subj = NOTE_SUBJECTS.find(s => s.slug === subjectSlug || s.name.toLowerCase() === subjectSlug.toLowerCase());
+  if (!subj) {
+    app.innerHTML = `<button class="back-btn" onclick="go('#/notes')">← All Subjects</button><div class="empty"><div class="big">📭</div><p>Subject not found.</p></div>`;
+    return;
+  }
+
+  // Level 2 (for subjects with Rajasthan / India / World sections)
+  if (subj.sections && !sectionSlug) {
+    const total = getNotesForSubject(subj).length;
+    app.innerHTML = `
+      <button class="back-btn" onclick="go('#/notes')">← All Subjects</button>
+      <div class="sec-head">
+        <div class="icon" style="background:${subj.color};">${subj.icon}</div>
+        <h2>${esc(subj.name)}</h2>
+        <div class="line"></div>
+        <span class="subj-count-pill">3 sections · ${total} Ch.</span>
+      </div>
+      <p style="color:var(--text-soft); margin-bottom:20px; font-size:14.5px;">Select a section inside ${esc(subj.name)}.</p>
+      <div class="subject-grid">
+        ${subj.sections.map(sec => {
+          const list = NOTES.filter(sec.match).sort((a, b) => (a.chapterNo || 0) - (b.chapterNo || 0));
+          const preview = list.length
+            ? list.slice(0, 2).map(ch => `<span>• ${esc(ch.title)}</span>`).join('') + (list.length > 2 ? `<span class="more">+${list.length - 2} more chapters</span>` : '')
+            : `<span class="more">Chapters coming soon</span>`;
+          return `
+            <article class="subject-card fade" onclick="go('#/notes/${subj.slug}/${sec.slug}')">
+              <div class="subject-card-top">
+                <div class="subject-icon" style="background:${sec.color};">${sec.icon}</div>
+                <span class="subj-count-pill">${list.length} Ch.</span>
+              </div>
+              <h3>${esc(sec.name)}</h3>
+              <p>${esc(sec.desc)}</p>
+              <div class="subject-preview">${preview}</div>
+              <div class="subject-cta">${list.length ? 'Open Chapters →' : 'View Section →'}</div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  // Level 3: Chapters inside a selected section (or Level 2 for flat subjects like Science/Economics)
+  let title = subj.name, icon = subj.icon, color = subj.color, desc = subj.desc, backHref = '#/notes', backLabel = '← All Subjects', list = [], subGroups = null;
+  if (subj.sections) {
+    const sec = subj.sections.find(x => x.slug === sectionSlug);
+    if (!sec) {
+      app.innerHTML = `<button class="back-btn" onclick="go('#/notes/${subj.slug}')">← ${esc(subj.name)}</button><div class="empty"><div class="big">📭</div><p>Section not found.</p></div>`;
+      return;
+    }
+    title = sec.name; icon = sec.icon; color = sec.color; desc = sec.desc;
+    backHref = `#/notes/${subj.slug}`;
+    backLabel = `← ${subj.name}`;
+    list = NOTES.filter(sec.match).sort((a, b) => (a.chapterNo || 0) - (b.chapterNo || 0));
+    subGroups = sec.subGroups || null;
+  } else {
+    list = NOTES.filter(subj.match).sort((a, b) => (a.chapterNo || 0) - (b.chapterNo || 0));
+  }
+
+  let bodyHtml = '';
+  if (!list.length) {
+    bodyHtml = `<div class="empty"><div class="big">${icon}</div><p><b>${esc(title)}</b> chapters will be added here soon.</p></div>`;
+  } else if (subGroups) {
+    const matchedIds = new Set();
+    bodyHtml = subGroups.map(g => {
+      const gList = list.filter(g.match).sort((a, b) => (a.chapterNo || 0) - (b.chapterNo || 0));
+      gList.forEach(n => matchedIds.add(n.id));
+      if (!gList.length) return '';
+      return `<div style="margin-bottom:30px;"><div class="sec-head"><div class="icon">${g.icon}</div><h2>${esc(g.name)}</h2><div class="line"></div><span class="subj-count-pill">${gList.length} Ch.</span></div><div class="grid">${gList.map(noteCard).join('')}</div></div>`;
+    }).join('');
+    const others = list.filter(n => !matchedIds.has(n.id));
+    if (others.length) bodyHtml += `<div class="grid">${others.map(noteCard).join('')}</div>`;
+  } else {
+    bodyHtml = `<div class="grid">${list.map(noteCard).join('')}</div>`;
+  }
+
   app.innerHTML = `
+    <button class="back-btn" onclick="go('${backHref}')">${backLabel}</button>
     <div class="sec-head">
-      <div class="icon">📖</div>
-      <h2>Study Notes — Subjects</h2>
+      <div class="icon" style="background:${color};">${icon}</div>
+      <h2>${esc(title)}</h2>
       <div class="line"></div>
-      <span class="subj-count-pill">${available.length} subjects · ${NOTES.length} chapters</span>
+      <span class="subj-count-pill">${list.length} chapter${list.length !== 1 ? 's' : ''}</span>
     </div>
-    <p style="color:var(--text-soft); margin-bottom:20px; font-size:14.5px;">Choose a subject to open all chapters inside it.</p>
-    <div class="subject-grid">
-      ${available.map(s => `
-        <article class="subject-card fade" onclick="go('#/notes/${s.slug}')">
-          <div class="subject-card-top">
-            <div class="subject-icon" style="background:${s.color};">${s.icon}</div>
-            <span class="subj-count-pill">${s.list.length} Ch.</span>
-          </div>
-          <h3>${esc(s.name)}</h3>
-          <p>${esc(s.desc)}</p>
-          <div class="subject-preview">${s.list.slice(0, 2).map(ch => `<span>• ${esc(ch.title)}</span>`).join('')}${s.list.length > 2 ? `<span class="more">+${s.list.length - 2} more chapters</span>` : ''}</div>
-          <div class="subject-cta">Open Chapters →</div>
-        </article>
-      `).join('')}
-    </div>
+    <p style="color:var(--text-soft); margin-bottom:18px; font-size:14.5px;">${esc(desc)}</p>
+    ${bodyHtml}
   `;
 }
 window.renderNotes = renderNotes;
@@ -1826,7 +1957,7 @@ function render() {
   if (path === '/' || path === '') return renderHome();
   if (path === '/articles') return renderArticles();
   if (path === '/notes') return renderNotes();
-  if (parts[0] === 'notes' && parts[1]) return renderNotes(decodeURIComponent(parts[1]));
+  if (parts[0] === 'notes' && parts[1]) return renderNotes(decodeURIComponent(parts[1]), parts[2] ? decodeURIComponent(parts[2]) : undefined);
   if (parts[0] === 'note' && parts[1]) return renderNote(parts[1]);
   if (path === '/states') return renderStates();
   if (path === '/search') return renderSearch();
