@@ -289,6 +289,8 @@ function renderNote(id) {
   if (quizKeys.length === 0) { quizBtn = `<button class="btn btn-ghost" onclick="go('#/quiz')">📝 All Quizzes</button>`; }
   else if (quizKeys.length === 1) { quizBtn = `<button class="btn btn-primary" onclick="startTopicQuiz('${quizKeys[0]}')">📝 Take Chapter Quiz</button>`; }
   else { const labels = ['🟢 Moderate', '🟡 Moderate → Difficult', '🔴 Difficult']; quizBtn = quizKeys.map((key, i) => `<button class="btn btn-primary" onclick="startTopicQuiz('${key}')">${labels[i] || '📝 Quiz ' + (i+1)}</button>`).join(' '); }
+  const pdfBtn = n.pdfUrl ? `<a class="btn btn-primary" href="${esc(n.pdfUrl)}" download="${esc(n.pdfName || '')}">⬇ Download Original PDF</a>` : '';
+  const printClass = n.pdfUrl ? 'btn-ghost' : 'btn-primary';
   app.innerHTML = `
     <button class="back-btn" onclick="history.back()">← Back</button>
     <article class="article-view note-view fade">
@@ -296,9 +298,26 @@ function renderNote(id) {
       <h1>${esc(n.title)}</h1>
       <div class="meta"><span>📅 ${fmtDate(n.date || new Date().toISOString().slice(0, 10))}</span><span>⏱️ ${esc(n.readTime || '15 min')}</span><span>🏷️ ${esc(n.subject || 'Notes')}</span></div>
       <div class="body note-body">${n.body || ''}</div>
-      <div class="note-actions"><button class="btn btn-primary" onclick="printNote('${n.id}')">🖨️ Print / Save as PDF</button>${quizBtn}<button class="btn btn-ghost" onclick="go('#/notes')">📚 All Notes</button></div>
+      <div class="note-actions">${pdfBtn}<button class="btn ${printClass}" onclick="printNote('${n.id}')">🖨️ Print / Save as PDF</button>${quizBtn}<button class="btn btn-ghost" onclick="go('#/notes')">📚 All Notes</button></div>
     </article>
   `;
+  const tabs = app.querySelectorAll('.view-tab');
+  if (tabs.length) {
+    const pdfSection = app.querySelector('#handwritten-pdf');
+    const typedNotes = app.querySelector('#typedNotes');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const mode = tab.getAttribute('data-view');
+        tabs.forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        if (pdfSection) pdfSection.classList.toggle('is-hidden', mode === 'notes');
+        if (typedNotes) typedNotes.classList.toggle('is-hidden', mode === 'pdf');
+      });
+    });
+  }
 }
 window.renderNote = renderNote;
 
