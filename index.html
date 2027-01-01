@@ -4,34 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Current Affairs Hub — Daily News & Quizzes</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+<link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=20270101b">
 <meta name="description" content="Daily current affairs, state-wise news, PDF downloads and quizzes for SSC, UPSC, Banking.">
-<link rel="stylesheet" href="style.css?v=20270101">
+<link rel="stylesheet" href="style.css?v=20270101b">
 <style id="dynamicPrintStyle"></style>
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" id="mainNav">
   <div class="nav-inner">
-    <div class="logo" onclick="go('#/')">
-      <div class="logo-badge">📰</div>
-      <span class="text">Current Affairs Hub</span>
+    <div class="home-menu-wrap" id="homeMenuWrap">
+      <button type="button" class="logo home-menu-btn" id="homeMenuBtn" aria-expanded="false" aria-controls="navLinks" title="Current Affairs Hub — Home &amp; Menu">
+        <img src="assets/logo.jpg?v=20270101b" alt="Current Affairs Hub Logo" class="logo-img">
+        <span class="text">Current Affairs Hub</span>
+        <span class="menu-caret" aria-hidden="true">▾</span>
+      </button>
     </div>
-    <div class="nav-links">
-        <a href="#/" data-route="/">Home</a>
-        <a href="#/articles" data-route="/articles">Articles</a>
-        <a href="#/notes" data-route="/notes">📖 Study Notes</a>
-        <a href="#/states" data-route="/states">🗺️ States</a>
-        <a href="#/search" data-route="/search">🔍 Search</a>
-        <a href="#/quiz" data-route="/quiz">Daily Quiz</a>
-        <a href="#/auto" data-route="/auto">⚡ Auto News</a>
-        <a href="#/auto-quiz" data-route="/auto-quiz">🧠 Auto Quiz</a>
-        <a href="#/downloads" data-route="/downloads">📄 Downloads</a>
-        <a href="#/feedback" data-route="/feedback">💬 Feedback</a>
-        <a href="#/about" data-route="/about">About</a>
-     </div>
-    <button class="icon-btn" id="widthBtn" title="Toggle width">↔️</button>
-    <button class="icon-btn" id="themeBtn" title="Toggle theme">🌙</button>
+    <div class="nav-links" id="navLinks" role="menu" aria-label="Main navigation">
+      <a href="#/" data-route="/" role="menuitem">🏠 Home</a>
+      <a href="#/articles" data-route="/articles" role="menuitem">📰 Articles</a>
+      <a href="#/notes" data-route="/notes" role="menuitem">📖 Study Notes</a>
+      <a href="#/states" data-route="/states" role="menuitem">🗺️ States</a>
+      <a href="#/search" data-route="/search" role="menuitem">🔍 Search</a>
+      <a href="#/quiz" data-route="/quiz" role="menuitem">🎯 Daily Quiz</a>
+      <a href="#/auto" data-route="/auto" role="menuitem">⚡ Auto News</a>
+      <a href="#/auto-quiz" data-route="/auto-quiz" role="menuitem">🧠 Auto Quiz</a>
+      <a href="#/downloads" data-route="/downloads" role="menuitem">📄 Downloads</a>
+      <a href="#/feedback" data-route="/feedback" role="menuitem">💬 Feedback</a>
+      <a href="#/about" data-route="/about" role="menuitem">ℹ️ About</a>
+    </div>
+    <div class="nav-tools">
+      <button class="icon-btn" id="widthBtn" title="Toggle width">↔️</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme">🌙</button>
+    </div>
   </div>
 </nav>
 
@@ -44,7 +49,7 @@
 
 <div id="toast" class="toast"></div>
 
-<script src="notes.js?v=20270101"></script>
+<script src="notes.js?v=20270101b"></script>
 <script src="quizzes.js"></script>
 <script src="chapter_quizzes.js"></script>
 <script src="history_notes.js"></script>
@@ -53,6 +58,6 @@
 <script src="extra_notes.js"></script>
 <script src="extra_quizzes.js"></script>
 <script src="extra_chapter_quizzes.js"></script>
-<script src="script.js?v=20270101"></script>
+<script src="script.js?v=20270101b"></script>
 </body>
 </html>

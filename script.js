@@ -96,6 +96,41 @@ widthBtn.addEventListener('click', () => {
 });
 initWidth();
 
+const mainNav = document.getElementById('mainNav');
+const homeMenuBtn = document.getElementById('homeMenuBtn');
+const navLinksEl = document.getElementById('navLinks');
+function closeHomeMenu() {
+  if (!mainNav || !homeMenuBtn) return;
+  mainNav.classList.remove('menu-open');
+  homeMenuBtn.setAttribute('aria-expanded', 'false');
+}
+if (mainNav && homeMenuBtn) {
+  homeMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (window.innerWidth <= 900) {
+      closeHomeMenu();
+      go('#/');
+      return;
+    }
+    const isOpen = mainNav.classList.toggle('menu-open');
+    homeMenuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  if (navLinksEl) {
+    navLinksEl.addEventListener('click', (e) => {
+      if (e.target.closest('a')) closeHomeMenu();
+    });
+  }
+  document.addEventListener('click', (e) => {
+    if (!mainNav.contains(e.target)) closeHomeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeHomeMenu();
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth <= 900) closeHomeMenu();
+  });
+}
+
 function go(hash) { location.hash = hash; }
 window.go = go;
 
