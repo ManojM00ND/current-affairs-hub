@@ -1,1 +1,420 @@
-m
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Polity — Chapter 1: Introduction to the Constitution of India (Updated 2027)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    color: #1f2937;
+    line-height: 1.5;
+    font-size: 9.6pt;
+    background: #e5e7eb;
+    padding: 20px 0;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background:
+      linear-gradient(90deg, transparent 15mm, #f3a6a6 15mm, #f3a6a6 15.4mm, transparent 15.4mm),
+      repeating-linear-gradient(to bottom, #fdfcf7 0, #fdfcf7 7.6mm, #e9e4d5 7.6mm, #e9e4d5 7.9mm);
+    margin: 0 auto 20px auto;
+    padding: 13mm 14mm 18mm 20mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    position: relative;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page-footer {
+    position: absolute;
+    bottom: 8mm;
+    left: 20mm;
+    right: 14mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.2pt;
+    color: #6b7280;
+    border-top: 1px solid #d1d5db;
+    padding-top: 2.5mm;
+  }
+  .handwritten-header {
+    background: #fffdf5;
+    border: 1.5px solid #e5d5a7;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .hw-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .hw-kicker { color: #b91c1c; font-weight: 800; font-size: 9.5pt; }
+  .hw-badge {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+  .hw-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20pt;
+    font-weight: 800;
+    color: #111827;
+    padding-bottom: 6px;
+    border-bottom: 2.5px wavy #ef4444;
+    margin-bottom: 9px;
+  }
+  .color-legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 8pt; font-weight: 700; }
+  .legend-pill, .hl-date, .hl-core, .hl-art, .hl-trap {
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  .legend-pill { padding: 2px 8px; border-radius: 999px; }
+  .hl-date { background: #fef08a; color: #713f12; font-weight: 700; }
+  .hl-core { background: #bbf7d0; color: #14532d; font-weight: 700; }
+  .hl-art  { background: #bae6fd; color: #0c4a6e; font-weight: 700; }
+  .hl-trap { background: #fbcfe8; color: #831843; font-weight: 700; }
+  .note-section { margin-bottom: 13px; }
+  .note-section h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13.5pt;
+    color: #111827;
+    border-left: 5px solid #991b1b;
+    padding: 3px 0 3px 10px;
+    margin: 10px 0 8px;
+    border-bottom: 1.5px solid #e5d5a7;
+  }
+  .note-section h4 {
+    font-size: 10.5pt;
+    color: #111827;
+    margin: 9px 0 5px;
+    border-bottom: 1px solid #d1d5db;
+    padding-bottom: 2px;
+  }
+  .snapshot-box {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .snapshot-box h3 {
+    border: none;
+    padding: 0;
+    margin: 0 0 6px;
+    color: #92400e;
+    font-family: 'Inter', sans-serif;
+    font-size: 11pt;
+  }
+  ul.hw-list { list-style: none; padding-left: 0; }
+  ul.hw-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 4.5px;
+  }
+  ul.hw-list li::before {
+    content: "➜";
+    position: absolute;
+    left: 0;
+    color: #b91c1c;
+    font-weight: 700;
+  }
+  .trapbox {
+    background: #fef2f2;
+    border: 1.8px dashed #dc2626;
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin: 10px 0;
+    color: #7f1d1d;
+    font-size: 9.2pt;
+  }
+  .trap-badge {
+    background: #dc2626;
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 8.5pt;
+    margin-right: 6px;
+  }
+  .updatebox {
+    background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+    border: 1.6px solid #0284c7;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 10px 0;
+  }
+  .table-wrap { width: 100%; overflow-x: auto; margin: 7px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.8pt;
+    background: #fff;
+  }
+  th {
+    background: #1e293b;
+    color: #fff;
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 700;
+  }
+  td {
+    padding: 5.5px 8px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .sched-key {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fef08a;
+    border: 1.5px solid #ca8a04;
+    color: #713f12;
+    font-weight: 800;
+    font-size: 8.5pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="handwritten-header">
+    <div class="hw-meta-row">
+      <span class="hw-kicker">★ Indian Polity — Topper-Style Handwritten Notes</span>
+      <span class="hw-badge">Ch. 01 · Updated 2027</span>
+    </div>
+    <h1 class="hw-title">Introduction to the Constitution of India</h1>
+    <div class="color-legend">
+      <span>Color Code:</span>
+      <span class="legend-pill hl-date">Yellow = Dates &amp; Numbers</span>
+      <span class="legend-pill hl-core">Green = People &amp; Core Concepts</span>
+      <span class="legend-pill hl-art">Blue = Articles &amp; Tricks</span>
+      <span class="legend-pill hl-trap">Pink = Amendments &amp; Traps</span>
+    </div>
+  </div>
+
+  <div class="note-section snapshot-box">
+    <h3>★ Quick Revision Snapshot</h3>
+    <ul class="hw-list">
+      <li><b>Nature:</b> <span class="hl-core">Supreme written law</span> + transformative social charter</li>
+      <li><b>Original (<span class="hl-date">26 Jan 1950</span>):</b> <span class="hl-date">395 Arts</span> (~145k words) | <span class="hl-date">22 Parts</span> | <span class="hl-date">8 Schedules</span> | 0 Amends</li>
+      <li><b>Present (<span class="hl-date">Dec 2026</span>):</b> No. up to 395 (~448 effective Arts) | <span class="hl-date">25 Parts</span> (+IVA, IXA, IXB, XIVA; −Part VII repealed) | <span class="hl-date">12 Schedules</span> | <span class="hl-trap">107 Amend Acts</span></li>
+      <li><b>Handwritten Original &amp; Art:</b> English italic → <span class="hl-core">Prem Behari Narain Raizada</span> · Hindi → <span class="hl-core">Vasant Krishna Vaidya</span> · Illustrations → <span class="hl-core">Nandalal Bose</span> &amp; <span class="hl-core">Beohar Rammanohar Sinha</span> (Santiniketan)</li>
+    </ul>
+  </div>
+
+  <div class="note-section">
+    <h3>1. Historical Making of the Constitution (Key Dates)</h3>
+    <ul class="hw-list">
+      <li><b><span class="hl-date">1773 – 1935</span> (British Acts Base):</b> <b>1773 Regulating</b> (1st parl. oversight) · <b>1833 Charter</b> (centralisation + 1st Law Comm.) · <b>1858 GOI</b> (Crown rule) · <b>1909 Act</b> (<span class="hl-trap">separate electorates</span>) · <b>1919 Act</b> (prov. dyarchy + central bicameralism) · <span class="hl-art">1935 GOI Act</span> (federal scheme, Federal Court, PSCs, Emergency)</li>
+      <li><b><span class="hl-date">26 Jan 1930</span>:</b> <i>Purna Swaraj Day</i> → <span class="hl-trap">exact reason</span> Republic Day was fixed on <b>26 Jan</b></li>
+      <li><b><span class="hl-date">1934</span>:</b> <span class="hl-core">M. N. Roy</span> first proposed Constituent Assembly → <b><span class="hl-date">1935</span>:</b> INC official demand</li>
+      <li><b><span class="hl-date">16 May 1946</span> (Cabinet Mission Plan):</b> <span class="hl-date">389 seats</span> = 292 British Provinces + 4 Chief Comm. Provinces (<i>Delhi, Ajmer-Merwara, Coorg, Br. Baluchistan</i>) + 93 Princely States. Election: <span class="hl-core">Indirect</span> (Proportional Rep. + Single Transferable Vote).</li>
+      <li><b><span class="hl-date">9 Dec 1946</span>:</b> 1st sitting (<span class="hl-date">207</span> present) → Interim Pres.: <span class="hl-core">Dr. Sachchidananda Sinha</span> (oldest member)</li>
+      <li><b><span class="hl-date">11 Dec 1946</span>:</b> Permanent Pres.: <span class="hl-core">Dr. Rajendra Prasad</span> | VP: <b>H. C. Mookerjee</b> (2nd VP: V. T. Krishnamachari, July 1948) | Adviser: <span class="hl-core">B. N. Rau</span> | Chief Draftsman: <b>S. N. Mukherjee</b></li>
+      <li><b><span class="hl-date">13 Dec 1946</span>:</b> <i>Objectives Resolution</i> moved by <span class="hl-core">J. L. Nehru</span> → adopted <b><span class="hl-date">22 Jan 1947</span></b> (blueprint of Preamble)</li>
+      <li><b>Post-Partition Strength:</b> <span class="hl-date">389 → 299 seats</span> (229 Provinces + 70 Princely States)</li>
+      <li><b><span class="hl-date">29 Aug 1947</span> (Drafting Committee — <span class="hl-date">7 members</span>):</b> <span class="hl-core">Dr. B. R. Ambedkar</span> (Chair), N. Gopalaswami Ayyangar, Alladi Krishnaswami Ayyar, K. M. Munshi, Syed Mohammad Saadulla, N. Madhava Rao (<i>replaced B. L. Mitter</i>), T. T. Krishnamachari (<i>replaced D. P. Khaitan</i>).</li>
+      <li><b>Total Time &amp; Cost:</b> <span class="hl-date">2 yrs, 11 mo, 18 days</span> (some counts: 17 days) | <span class="hl-date">11 sessions</span> | ~₹64 lakh</li>
+      <li><b><span class="hl-date">26 Nov 1949</span> (Constitution Day — Adopted):</b> <span class="hl-art">Art. 394</span> enforced <b>16 Arts</b> immediately: <span class="hl-date">5–9</span> (Citizenship), <span class="hl-date">60</span> (Pres. Oath), <span class="hl-date">324</span> (EC), <span class="hl-date">366–367</span> (Defs), <b>379, 380, 388, 391–393</b> (Provisional), + <span class="hl-date">394</span></li>
+      <li><b><span class="hl-date">24 Jan 1950</span>:</b> <span class="hl-date">284 members</span> signed | <i>Jana Gana Mana</i> adopted as National Anthem</li>
+      <li><b><span class="hl-date">26 Jan 1950</span> (Republic Day):</b> Full enforcement → Assembly became <span class="hl-core">Provisional Parliament</span> till 1952</li>
+    </ul>
+  </div>
+
+  <div class="note-section">
+    <h4>★ High-Yield Committees (22 Total)</h4>
+    <ul class="hw-list">
+      <li><b>J. L. Nehru:</b> Union Powers · Union Constitution · States Committee</li>
+      <li><b><span class="hl-trap">Sardar Patel</span>:</b> Provincial Constitution · Advisory Comm. on <span class="hl-trap">FR, Minorities &amp; Tribal Areas</span></li>
+      <li><b>Dr. Rajendra Prasad:</b> Rules of Procedure · Steering · Finance &amp; Staff · Ad hoc Flag</li>
+      <li><b>Dr. B. R. Ambedkar:</b> Drafting Committee | <b>Sub-Comms:</b> FR → <span class="hl-core">J. B. Kripalani</span> · Minorities → <span class="hl-core">H. C. Mookerjee</span></li>
+    </ul>
+  </div>
+
+  <div class="page-footer">
+    <span>★ Indian Polity — Chapter 1: Constitution Introduction (Handwritten Notes)</span>
+    <span>Page 1 of 4</span>
+  </div>
+</div>
+
+<div class="page">
+  <div class="trapbox">
+    <span class="trap-badge">★ EXAM TRAP!</span> Advisory Committee on Fundamental Rights = <span class="hl-trap">Sardar Patel</span> (<b>NOT Dr. Ambedkar!</b>).<br>
+    Fundamental Rights Sub-Committee = <b>J. B. Kripalani</b>.
+  </div>
+
+  <div class="note-section">
+    <h3>2. The Preamble — “Identity Card” (N. A. Palkhivala)</h3>
+    <ul class="hw-list">
+      <li><b>4 Core Pillars:</b> (1) <b>Source</b> → <i>We, the People of India</i> &nbsp;(2) <b>Nature</b> → <span class="hl-core">Sovereign · Socialist · Secular · Democratic · Republic</span> &nbsp;<span class="hl-art">Trick: S³DR</span> &nbsp;(3) <b>Objectives</b> → <b>Justice</b> (S, E, P) · <b>Liberty</b> (Thought, Expression, Belief, Faith, Worship) · <b>Equality</b> (Status, Opportunity) · <b>Fraternity</b> (Dignity + Unity &amp; Integrity) &nbsp;(4) <b>Adoption Date</b> → <span class="hl-date">26 Nov 1949</span></li>
+      <li><b>1950 Original:</b> <i>Sovereign Democratic Republic</i> | <b><span class="hl-trap">42nd Amend (1976 — ONLY amend ever)</span></b> added <b>Socialist, Secular, Integrity</b> &nbsp;<span class="hl-art">Trick: SIS</span></li>
+      <li><b>Legal Nature:</b> <span class="hl-art">Non-justiciable</span> · Neither source nor bar of legislative power · Guides constitutional interpretation</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Supreme Court Landmark Case</th>
+            <th>Year</th>
+            <th>Key Holding on the Preamble</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>In re Berubari Union</b></td>
+            <td><span class="hl-date">1960</span></td>
+            <td><span class="hl-trap">NOT a part</span> of the Constitution (“key to the minds of the makers”)</td>
+          </tr>
+          <tr>
+            <td><b>Kesavananda Bharati</b></td>
+            <td><span class="hl-date">1973</span></td>
+            <td>13-judge bench: <span class="hl-core">IS an integral part</span>; amendable under <span class="hl-art">Art. 368</span> except <span class="hl-art">Basic Structure</span></td>
+          </tr>
+          <tr>
+            <td><b>S. R. Bommai</b></td>
+            <td><span class="hl-date">1994</span></td>
+            <td><span class="hl-core">Secularism</span> reaffirmed as a Basic Structure feature</td>
+          </tr>
+          <tr>
+            <td><b>LIC of India</b></td>
+            <td><span class="hl-date">1995</span></td>
+            <td>Reconfirmed Preamble is an integral part of the Constitution</td>
+          </tr>
+          <tr>
+            <td><b>Dr. Balram Singh</b></td>
+            <td><span class="hl-date">2024</span></td>
+            <td>Upheld 1976 insertion of <i>Socialist</i> &amp; <i>Secular</i> (<span class="hl-trap">42nd Amend</span>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note-section">
+    <h3>3. Borrowed Sources (One-Liner Cheat Sheet)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Source Country / Act</th>
+            <th>Major Borrowed Features</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="hl-date">GOI Act 1935</span></td><td>Federal scheme, Office of Governor, Judiciary, PSCs, Emergency, Admin details</td></tr>
+          <tr><td><b>United Kingdom (UK)</b></td><td><span class="hl-core">Parliamentary system</span>, Rule of Law, Cabinet, Single citizenship, Writs, Bicameralism, Legislative proc., Privileges</td></tr>
+          <tr><td><b>United States (USA)</b></td><td><span class="hl-core">Fundamental Rights</span>, Independent judiciary, Judicial review, Pres. impeachment, SC/HC removal, VP post</td></tr>
+          <tr><td><b>Ireland</b></td><td><span class="hl-art">DPSP</span>, Rajya Sabha nominations, Presidential election method</td></tr>
+          <tr><td><b>Canada</b></td><td><span class="hl-core">Strong-Centre federation</span>, Residuary powers (Centre), Governor appt by Centre, SC advisory juris.</td></tr>
+          <tr><td><b>Australia</b></td><td><span class="hl-art">Concurrent List</span>, Trade/commerce freedom, Joint sitting of both Houses</td></tr>
+          <tr><td><b>Germany (Weimar)</b></td><td><span class="hl-trap">Suspension of Fundamental Rights</span> during Emergency</td></tr>
+          <tr><td><b>USSR (Russia)</b></td><td><span class="hl-art">Fundamental Duties</span> + Preamble ideals of Justice (S, E, P)</td></tr>
+          <tr><td><b>South Africa</b></td><td>Constitutional <span class="hl-art">amendment procedure</span> + Rajya Sabha member election</td></tr>
+          <tr><td><b>France</b></td><td>Republic structure + <i>Liberty, Equality, Fraternity</i></td></tr>
+          <tr><td><b>Japan</b></td><td><span class="hl-date">“Procedure established by law”</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>★ Indian Polity — Chapter 1: Constitution Introduction (Handwritten Notes)</span>
+    <span>Page 2 of 4</span>
+  </div>
+</div>
+
+<div class="page">
+  <div class="note-section">
+    <h3>4. Salient Features of Indian Constitutionalism</h3>
+    <ul class="hw-list">
+      <li><b>Lengthiest Written:</b> Union + State in 1 text + GoI 1935 base + vast diversity + lawyer-heavy Assembly</li>
+      <li><b>Federal + Unitary Bias:</b> Word “federation” is <span class="hl-trap">absent</span> from text. <span class="hl-art">Art. 1</span> = <span class="hl-core">“Union of States”</span> (no right to secede). Emergency <span class="hl-art">Arts. 352, 356, 360</span> shift governance to a unitary footing.</li>
+      <li><b>Parliamentary (Westminster):</b> Nominal vs Real exec · Majority rule · <span class="hl-core">Collective responsibility</span> to Lower House · Ministers in legislature</li>
+      <li><b>Rigid + Flexible (<span class="hl-art">Art. 368</span>):</b> 3 tracks → Simple majority (<i>outside 368</i>) | Special majority | Special + <span class="hl-date">at least half</span> of States</li>
+      <li><b>Supremacy:</b> <span class="hl-core">Constitution supreme</span> (balances UK Parl. sovereignty &amp; US Judicial supremacy via <span class="hl-core">Basic Structure</span>)</li>
+      <li><b>Rights–Welfare–Duties Trinity:</b> <b>FR</b> (<span class="hl-art">Part III, Arts. 12–35</span>; Justiciable; <span class="hl-art">Art. 32</span> = <b>“Heart &amp; Soul”</b> — Ambedkar) · <b>DPSP</b> (<span class="hl-art">Part IV, Arts. 36–51</span>; Non-justiciable: Socialistic/Gandhian/Liberal) · <b>FD</b> (<span class="hl-art">Part IVA, Art. 51A</span>; 10 added by <span class="hl-trap">42nd/1976</span>, 11th education duty added by <span class="hl-trap">86th/2002, cl. (k)</span>)</li>
+      <li><b>Positive Secularism &amp; Franchise:</b> No state religion (<span class="hl-art">Arts. 25–28</span>) | Voting age <span class="hl-date">18</span> (21 → 18 via <span class="hl-trap">61st Amend, 1988</span>)</li>
+      <li><b>3-Tier Govt &amp; Watchdogs:</b> <span class="hl-trap">73rd &amp; 74th (1992)</span> → Panchayats + Municipalities | Independent: <span class="hl-core">EC · CAG · UPSC · Finance Comm.</span></li>
+    </ul>
+  </div>
+
+  <div class="note-section">
+    <h3>5. The 12 Schedules &nbsp;<span class="hl-core" style="font-family:Inter,sans-serif;font-size:9.5pt;border-radius:999px;padding:2px 10px;">Mnemonic: TEARS OF OLD PM</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>#</th>
+            <th>Subject Matter</th>
+            <th>Origin / Amend</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="sched-key">T</span></td><td>1</td><td><b>Territories</b> &amp; States (names &amp; borders)</td><td>1950</td></tr>
+          <tr><td><span class="sched-key">E</span></td><td>2</td><td><b>Emoluments</b> &amp; Allowances of dignitaries</td><td>1950</td></tr>
+          <tr><td><span class="sched-key">A</span></td><td>3</td><td><b>Affirmations</b> &amp; Oaths</td><td>1950</td></tr>
+          <tr><td><span class="sched-key">R</span></td><td>4</td><td><b>Rajya Sabha</b> seats allocation</td><td>1950</td></tr>
+          <tr><td><span class="sched-key">S</span></td><td>5</td><td><b>Scheduled</b> Areas &amp; Scheduled Tribes</td><td>1950</td></tr>
+          <tr><td><span class="sched-key">O</span></td><td>6</td><td><b>Other Tribal Areas</b> (<span class="hl-art">ATMM</span>: Assam, Tripura, Meghalaya, Mizoram)</td><td>1950</td></tr>
+          <tr><td><span class="sched-key">F</span></td><td>7</td><td><b>Federal Lists</b> (<span class="hl-art">Union / State / Concurrent</span>)</td><td>1950</td></tr>
+          <tr><td><span class="sched-key">O</span></td><td>8</td><td><b>Official</b> Languages</td><td>1950</td></tr>
+          <tr><td><span class="sched-key">L</span></td><td>9</td><td><b>Land Reforms</b> / Act Validation</td><td><span class="hl-trap">1st (1951)</span></td></tr>
+          <tr><td><span class="sched-key">D</span></td><td>10</td><td><b>Defection</b> (Anti-defection law)</td><td><span class="hl-trap">52nd (1985)</span></td></tr>
+          <tr><td><span class="sched-key">P</span></td><td>11</td><td><b>Panchayati Raj</b> (rural local bodies)</td><td><span class="hl-trap">73rd (1992)</span></td></tr>
+          <tr><td><span class="sched-key">M</span></td><td>12</td><td><b>Municipalities</b> (urban local bodies)</td><td><span class="hl-trap">74th (1992)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="trapbox">
+      <span class="trap-badge">★ EXAM TRAP!</span> 6th Schedule covers <b>Assam, Tripura, Meghalaya, Mizoram (<span class="hl-art">ATMM</span>)</b> — <span class="hl-trap">Manipur is NOT included!</span>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>★ Indian Polity — Chapter 1: Constitution Introduction (Handwritten Notes)</span>
+    <span>Page 3 of 4</span>
+  </div>
+</div>
+
+<div class="page">
+  <div class="note-section">
+    <h3>6. Current Update Box (December 2026)</h3>
+    <div class="updatebox">
+      <p style="margin-bottom:8px;">
+        <span class="hl-trap">107th Constitutional Amendment Act, 2026</span> (132nd Amendment Bill) | Paired with: <b>Delimitation (Second) Act, 2026</b>
+      </p>
+      <ul class="hw-list">
+        <li><b>Timeline:</b> Intro <span class="hl-date">30 Nov 2026</span> → Passed Parliament <span class="hl-date">3 Dec</span> → <span class="hl-date">14/28 States</span> ratified <span class="hl-date">10 Dec</span> → Presidential Assent <span class="hl-date">12 Dec 2026</span> (<i>effective on Gazette notification</i>)</li>
+        <li><b>Key Numbers:</b> Lok Sabha cap → <span class="hl-date">850</span> (815 States + 35 UTs) · State Assembly cap → <span class="hl-date">500 → 650</span> · Seat boost: <span class="hl-date">+50%</span> across States/UTs | Inter-state shares <span class="hl-trap">frozen till 2051</span></li>
+        <li><b>Women’s Reservation (⅓):</b> Immediate rollout enabled via amended <span class="hl-art">Art. 334A</span> after 1st delimitation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>★ Indian Polity — Chapter 1: Constitution Introduction (Handwritten Notes)</span>
+    <span>Page 4 of 4</span>
+  </div>
+</div>
+
+</body>
+</html>

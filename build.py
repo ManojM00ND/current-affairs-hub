@@ -10,7 +10,7 @@ import json
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 CHAPTER_META = {
-    1:  {"title": "The Constitution — Its Making and Features", "icon": "🏛️", "read": "15 min", "tags": ["Constitution","Constituent Assembly","Preamble"]},
+    1:  {"title": "Introduction to the Constitution of India",      "icon": "🏛️", "read": "12 min", "tags": ["Constitution","Preamble","12 Schedules","107th Amendment"]},
     2:  {"title": "Fundamental Rights",                          "icon": "⚖️", "read": "18 min", "tags": ["Fundamental Rights","Part III","Writs"]},
     3:  {"title": "Fundamental Duties",                          "icon": "🎯", "read": "12 min", "tags": ["Fundamental Duties","Article 51A"]},
     4:  {"title": "The Preamble",                                "icon": "📜", "read": "14 min", "tags": ["Preamble","Sovereign","Socialist"]},
