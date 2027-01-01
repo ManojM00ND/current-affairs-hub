@@ -297,7 +297,17 @@ const NOTE_SUBJECTS = [
     color: 'linear-gradient(135deg,#9f1239,#e11d48)',
     desc: 'Rajasthan, Indian (Ancient, Medieval & Modern) & World History.',
     sections: [
-      { slug: 'rajasthan', name: 'Rajasthan History', icon: '🏰', color: 'linear-gradient(135deg,#b45309,#f59e0b)', desc: 'Rajput dynasties, Mewar, Marwar, forts, art, culture & integration.', match: n => n.subject === 'Rajasthan History' || (n.subject === 'History' && n.region === 'Rajasthan') },
+      {
+        slug: 'rajasthan', name: 'Rajasthan History', icon: '🏰',
+        color: 'linear-gradient(135deg,#b45309,#f59e0b)',
+        desc: 'Ancient, Medieval & Modern Rajasthan History — dynasties, forts, wars & culture.',
+        match: n => n.subject === 'Rajasthan History' || (n.subject === 'History' && n.region === 'Rajasthan'),
+        subGroups: [
+          { name: 'Medieval History', icon: '⚔️', match: n => n.era === 'Medieval History' || n.era === 'Medieval' },
+          { name: 'Ancient History',  icon: '🪨', match: n => n.era === 'Ancient History'  || n.era === 'Ancient' },
+          { name: 'Modern History',   icon: '🏛️', match: n => n.era === 'Modern History'   || n.era === 'Modern' },
+        ]
+      },
       {
         slug: 'indian', name: 'Indian History', icon: '🇮🇳',
         color: 'linear-gradient(135deg,#9f1239,#e11d48)',
@@ -496,7 +506,9 @@ function renderNote(id) {
   if (quizKeys.length === 0) { quizBtn = `<button class="btn btn-ghost" onclick="go('#/quiz')">📝 All Quizzes</button>`; }
   else if (quizKeys.length === 1) { quizBtn = `<button class="btn btn-primary" onclick="startTopicQuiz('${quizKeys[0]}')">📝 Take Chapter Quiz</button>`; }
   else { const labels = ['🟢 Moderate', '🟡 Moderate → Difficult', '🔴 Difficult']; quizBtn = quizKeys.map((key, i) => `<button class="btn btn-primary" onclick="startTopicQuiz('${key}')">${labels[i] || '📝 Quiz ' + (i+1)}</button>`).join(' '); }
-  const pdfBtn = n.pdfUrl ? `<a class="btn btn-primary" href="${esc(n.pdfUrl)}" download="${esc(n.pdfName || '')}">⬇ Download Original PDF</a>` : '';
+  const pdfBtn = n.pdfUrlHi
+    ? `<a class="btn btn-primary" href="${esc(n.pdfUrl)}" download="${esc(n.pdfName || '')}">⬇ English PDF</a><a class="btn btn-primary" href="${esc(n.pdfUrlHi)}" download="${esc(n.pdfNameHi || '')}">⬇ Hindi PDF</a>`
+    : (n.pdfUrl ? `<a class="btn btn-primary" href="${esc(n.pdfUrl)}" download="${esc(n.pdfName || '')}">⬇ Download Original PDF</a>` : '');
   const printClass = n.pdfUrl ? 'btn-ghost' : 'btn-primary';
   app.innerHTML = `
     <button class="back-btn" onclick="history.back()">← Back</button>
@@ -512,6 +524,13 @@ function renderNote(id) {
   if (tabs.length) {
     const pdfSection = app.querySelector('#handwritten-pdf');
     const typedNotes = app.querySelector('#typedNotes');
+    const pdfEnSection = app.querySelector('#pdf-en-section');
+    const pdfHiSection = app.querySelector('#pdf-hi-section');
+    const setVis = (el, hide) => {
+      if (!el) return;
+      el.classList.toggle('is-hidden', hide);
+      el.style.display = hide ? 'none' : '';
+    };
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const mode = tab.getAttribute('data-view');
@@ -520,16 +539,10 @@ function renderNote(id) {
           t.classList.toggle('active', active);
           t.setAttribute('aria-selected', String(active));
         });
-        if (pdfSection) {
-          const hidePdf = mode === 'notes';
-          pdfSection.classList.toggle('is-hidden', hidePdf);
-          pdfSection.style.display = hidePdf ? 'none' : '';
-        }
-        if (typedNotes) {
-          const hideNotes = mode === 'pdf';
-          typedNotes.classList.toggle('is-hidden', hideNotes);
-          typedNotes.style.display = hideNotes ? 'none' : '';
-        }
+        setVis(pdfSection, mode === 'notes');
+        setVis(typedNotes, mode === 'pdf');
+        setVis(pdfEnSection, mode === 'pdf-hi');
+        setVis(pdfHiSection, mode === 'pdf-en');
       });
     });
   }
