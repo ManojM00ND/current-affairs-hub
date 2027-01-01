@@ -281,30 +281,71 @@ function paintArticles() {
 }
 
 /* ============ STUDY NOTES ============ */
-function renderNotes() {
+const NOTE_SUBJECTS = [
+  { slug: 'polity',           name: 'Polity',           icon: '🏛️', color: 'linear-gradient(135deg,#4f46e5,#7c3aed)', desc: 'Constitution, Preamble, Rights, Parliament, Judiciary & Amendments.' },
+  { slug: 'ancient-history',  name: 'Ancient History',  icon: '🪨', color: 'linear-gradient(135deg,#b45309,#f59e0b)', desc: 'Pre-Historic India, Indus Valley, Vedic Age, Mauryan & Gupta Empires.' },
+  { slug: 'medieval-history', name: 'Medieval History', icon: '🕌', color: 'linear-gradient(135deg,#9f1239,#e11d48)', desc: 'Delhi Sultanate, Mughal Empire, Bhakti-Sufi & Regional Kingdoms.' },
+  { slug: 'modern-history',   name: 'Modern History',   icon: '🇮🇳', color: 'linear-gradient(135deg,#047857,#10b981)', desc: 'British Rule, 1857 Revolt, Freedom Struggle & Constitutional Evolution.' },
+  { slug: 'science',          name: 'Science',          icon: '🔬', color: 'linear-gradient(135deg,#0369a1,#0ea5e9)', desc: 'Biology, Physics, Chemistry & Space / S&T exam notes.' },
+  { slug: 'geography',        name: 'Geography',        icon: '🌍', color: 'linear-gradient(135deg,#0f766e,#14b8a6)', desc: 'Indian Physical, Rivers, Climate, Soils, Agriculture & World Maps.' },
+  { slug: 'economics',        name: 'Economics',        icon: '💰', color: 'linear-gradient(135deg,#6d28d9,#ec4899)', desc: 'GDP, Inflation, RBI, Fiscal Policy, Budget & Indian Economy.' },
+  { slug: 'current-affairs',  name: 'Current Affairs',  icon: '📰', color: 'linear-gradient(135deg,#c2410c,#f97316)', desc: 'Exam-ready monthly digests, schemes, awards & national updates.' },
+];
+
+function renderNotes(subjectSlug) {
   if (typeof NOTES === 'undefined' || !NOTES.length) {
     app.innerHTML = `<div class="empty"><div class="big">📭</div><p>No notes loaded.</p></div>`;
     return;
   }
-  const SUBJECTS = [
-    { label: '📚 All',              match: () => true },
-    { label: '🏛️ Polity',           match: n => n.subject === 'Polity' },
-    { label: '🪨 Ancient History',  match: n => n.subject === 'Ancient History' },
-    { label: '🕌 Medieval History', match: n => n.subject === 'Medieval History' },
-    { label: '🇮🇳 Modern History',   match: n => n.subject === 'Modern History' },
-    { label: '🔬 Science',          match: n => n.subject === 'Science' },
-    { label: '🌍 Geography',        match: n => n.subject === 'Geography' },
-    { label: '💰 Economics',        match: n => n.subject === 'Economics' },
-    { label: '📰 Current Affairs',  match: n => n.subject === 'Current Affairs' },
-  ];
+  const available = NOTE_SUBJECTS.map(s => {
+    const list = NOTES.filter(n => n.subject === s.name).sort((a, b) => (a.chapterNo || 0) - (b.chapterNo || 0));
+    return Object.assign({}, s, { list });
+  }).filter(s => s.list.length > 0);
+
+  // If a subject is selected, show chapters inside that subject
+  if (subjectSlug) {
+    const sel = available.find(s => s.slug === subjectSlug || s.name.toLowerCase() === subjectSlug.toLowerCase());
+    if (!sel) {
+      app.innerHTML = `<button class="back-btn" onclick="go('#/notes')">← All Subjects</button><div class="empty"><div class="big">📭</div><p>Subject not found.</p></div>`;
+      return;
+    }
+    app.innerHTML = `
+      <button class="back-btn" onclick="go('#/notes')">← All Subjects</button>
+      <div class="sec-head">
+        <div class="icon" style="background:${sel.color};">${sel.icon}</div>
+        <h2>${esc(sel.name)}</h2>
+        <div class="line"></div>
+        <span class="subj-count-pill">${sel.list.length} chapter${sel.list.length !== 1 ? 's' : ''}</span>
+      </div>
+      <p style="color:var(--text-soft); margin-bottom:18px; font-size:14.5px;">${esc(sel.desc)}</p>
+      <div class="grid">${sel.list.map(noteCard).join('')}</div>
+    `;
+    return;
+  }
+
+  // Otherwise show clean Subject Name cards
   app.innerHTML = `
-    <div class="sec-head"><div class="icon">📖</div><h2>Study Notes</h2><div class="line"></div><span style="font-size:12px; color:var(--text-soft);">${NOTES.length} chapters total</span></div>
-    <p style="color:var(--text-soft); margin-bottom:18px; font-size:14.5px;">Complete, exam-ready chapter notes — colorful, well-structured, and printable as PDF.</p>
-    ${SUBJECTS.map(s => {
-      const list = NOTES.filter(s.match);
-      if (!list.length) return '';
-      return `<div style="margin-bottom:32px;"><div class="sec-head"><div class="icon">${s.label.split(' ')[0]}</div><h2>${s.label.split(' ').slice(1).join(' ')}</h2><div class="line"></div><span style="font-size:12px; color:var(--text-soft);">${list.length} chapters</span></div><div class="grid">${list.map(noteCard).join('')}</div></div>`;
-    }).join('')}
+    <div class="sec-head">
+      <div class="icon">📖</div>
+      <h2>Study Notes — Subjects</h2>
+      <div class="line"></div>
+      <span class="subj-count-pill">${available.length} subjects · ${NOTES.length} chapters</span>
+    </div>
+    <p style="color:var(--text-soft); margin-bottom:20px; font-size:14.5px;">Choose a subject to open all chapters inside it.</p>
+    <div class="subject-grid">
+      ${available.map(s => `
+        <article class="subject-card fade" onclick="go('#/notes/${s.slug}')">
+          <div class="subject-card-top">
+            <div class="subject-icon" style="background:${s.color};">${s.icon}</div>
+            <span class="subj-count-pill">${s.list.length} Ch.</span>
+          </div>
+          <h3>${esc(s.name)}</h3>
+          <p>${esc(s.desc)}</p>
+          <div class="subject-preview">${s.list.slice(0, 2).map(ch => `<span>• ${esc(ch.title)}</span>`).join('')}${s.list.length > 2 ? `<span class="more">+${s.list.length - 2} more chapters</span>` : ''}</div>
+          <div class="subject-cta">Open Chapters →</div>
+        </article>
+      `).join('')}
+    </div>
   `;
 }
 window.renderNotes = renderNotes;
@@ -1785,6 +1826,7 @@ function render() {
   if (path === '/' || path === '') return renderHome();
   if (path === '/articles') return renderArticles();
   if (path === '/notes') return renderNotes();
+  if (parts[0] === 'notes' && parts[1]) return renderNotes(decodeURIComponent(parts[1]));
   if (parts[0] === 'note' && parts[1]) return renderNote(parts[1]);
   if (path === '/states') return renderStates();
   if (path === '/search') return renderSearch();

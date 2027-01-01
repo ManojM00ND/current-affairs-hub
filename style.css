@@ -1862,3 +1862,93 @@ footer {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
 }
+
+/* ============ STUDY NOTES: SUBJECT CARDS ============ */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+  width: 100%;
+}
+.subject-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.subject-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+.subject-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.subject-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+}
+.subj-count-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.subject-card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+}
+.subject-card > p {
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.subject-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+.subject-preview span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subject-preview .more {
+  color: var(--primary);
+  font-weight: 700;
+  margin-top: 2px;
+}
+.subject-cta {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--primary);
+}
